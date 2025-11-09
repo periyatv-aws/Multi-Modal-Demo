@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimodal Embedding Comparison Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with title -->
+        <header>
+            <h1>Multimodal Embedding Comparison Demo</h1>
+        </header>
+        
+        <!-- Search bar -->
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Enter your search query...">
+            <button id="search-button">Search</button>
+        </div>
+        
+        <!-- Comparison summary section -->
+        <div id="comparison-summary" class="comparison-summary" style="display: none;">
+            <h3>Model Comparison</h3>
+            <div class="comparison-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Nova Results:</span>
+                    <span id="nova-count" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Titan Results:</span>
+                    <span id="titan-count" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Avg. Nova Score:</span>
+                    <span id="nova-avg-score" class="stat-value">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Avg. Titan Score:</span>
+                    <span id="titan-avg-score" class="stat-value">0%</span>
+                </div>
+            </div>
+            <div id="ordering-differences" class="ordering-differences" style="display: none;">
+                <p>Differences in result ordering detected. See below for details.</p>
+            </div>
+        </div>
+        
+        <!-- Results container with split-screen layout -->
+        <div class="results-container">
+            <!-- Nova Results Panel -->
+            <div class="panel nova-panel">
+                <div class="panel-header">
+                    <h2>Amazon Nova Multimodal</h2>
+                    <p class="model-id">amazon.nova-2-multimodal-embeddings-v1:0</p>
+                </div>
+                <div class="results-content">
+                    <div id="nova-loading" class="loading-indicator" style="display: none;">
+                        <p>Loading results...</p>
+                    </div>
+                    <div id="nova-results" class="results-grid">
+                        <!-- Results will be populated here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Titan Results Panel -->
+            <div class="panel titan-panel">
+                <div class="panel-header">
+                    <h2>Amazon Titan Multimodal G1</h2>
+                    <p class="model-id">amazon.titan-embed-image-v1</p>
+                </div>
+                <div class="results-content">
+                    <div id="titan-loading" class="loading-indicator" style="display: none;">
+                        <p>Loading results...</p>
+                    </div>
+                    <div id="titan-results" class="results-grid">
+                        <!-- Results will be populated here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/search.js') }}"></script>
+</body>
+</html>
