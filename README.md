@@ -2,7 +2,8 @@
 
 A web-based application that compares Amazon Nova Multimodal and Amazon Titan Multimodal G1 embedding models side-by-side using semantic image search.
 
-![Demo Screenshot](https://via.placeholder.com/800x400?text=Multimodal+Search+Demo)
+<img width="1169" height="878" alt="Screenshot 2025-11-09 at 21 47 24" src="https://github.com/user-attachments/assets/0a764cd9-bfbf-4099-91b8-1457478d5105" />
+
 
 ## Features
 
